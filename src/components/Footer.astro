@@ -1,0 +1,50 @@
+---
+const today = new Date();
+---
+
+<footer>
+  <div class="footer-content">
+    <p>&copy; {today.getFullYear()} 丁曹凯 · 用AI和代码武装的交易系统爱好者</p>
+    <div class="footer-links">
+      <a href="https://github.com/dingcaokai" target="_blank">GitHub</a>
+      <span>·</span>
+      <a href="/rss.xml">RSS</a>
+      <span>·</span>
+      <a href="/sitemap-index.xml">Sitemap</a>
+    </div>
+    <p class="built-with">
+      Built with <a href="https://astro.build" target="_blank">Astro</a> & Deployed on <a href="https://pages.github.com" target="_blank">GitHub Pages</a>
+    </p>
+  </div>
+</footer>
+
+<style>
+  footer {
+    padding: 2em 1em 6em 1em;
+    background: linear-gradient(var(--gray-gradient)) no-repeat;
+    color: rgb(var(--gray));
+    text-align: center;
+  }
+  .footer-content {
+    max-width: 720px;
+    margin: auto;
+  }
+  .footer-content p {
+    margin-bottom: 0.5em;
+    font-size: 0.9em;
+  }
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 0.8em;
+    margin: 0.8em 0;
+    font-size: 0.9em;
+  }
+  .footer-links a {
+    color: rgb(var(--gray));
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: rgb(var(--gray-dark)); }
+  .built-with { font-size: 0.8em !important; }
+</style>

@@ -1,0 +1,85 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import FormattedDate from '../../components/FormattedDate.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const strategies = await getCollection('strategies');
+  return strategies.map((strategy) => ({
+    params: { slug: strategy.id },
+    props: { strategy },
+  }));
+}
+
+const { strategy } = Astro.props;
+const { Content } = await render(strategy);
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <BaseHead title={strategy.data.title} description={strategy.data.description} />
+  </head>
+  <body>
+    <Header />
+    <main>
+      <article>
+        <div class="strategy-hero">
+          <div class="breadcrumb">
+            <a href="/strategies">← 返回策略列表</a>
+          </div>
+          <h1>{strategy.data.title}</h1>
+          <p class="desc">{strategy.data.description}</p>
+          <div class="meta">
+            <FormattedDate date={strategy.data.pubDate} />
+            {strategy.data.assetClass && <span class="tag accent">{strategy.data.assetClass}</span>}
+            {strategy.data.frequency && <span class="tag">{strategy.data.frequency}</span>}
+            {strategy.data.tags && strategy.data.tags.map((tag) => (
+              <span class="tag">{tag}</span>
+            ))}
+          </div>
+        </div>
+        <div class="prose">
+          <Content />
+        </div>
+        <div class="disclaimer">
+          <p>⚠️ 本文仅用于学习和研究目的，不构成任何投资建议。</p>
+        </div>
+      </article>
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  .strategy-hero { margin-bottom: 2em; }
+  .breadcrumb { margin-bottom: 1em; }
+  .breadcrumb a { font-size: 0.9em; color: rgb(var(--gray)); }
+  .breadcrumb a:hover { color: var(--accent); }
+  h1 { margin-bottom: 0.3em; }
+  .desc { color: rgb(var(--gray)); font-size: 1.1em; }
+  .meta { display: flex; gap: 0.6em; align-items: center; margin: 0.8em 0; flex-wrap: wrap; }
+  .meta time { font-size: 0.85em; color: rgb(var(--gray)); }
+  .tag {
+    display: inline-block;
+    background: rgba(var(--gray-light), 0.6);
+    padding: 0.15em 0.5em;
+    border-radius: 4px;
+    font-size: 0.75em;
+  }
+  .tag.accent {
+    background: rgba(99,102,241,0.1);
+    color: var(--accent);
+  }
+  .disclaimer {
+    margin-top: 2em;
+    padding: 1em;
+    background: rgba(245,158,11,0.08);
+    border-radius: 8px;
+    border-left: 4px solid #f59e0b;
+    font-size: 0.85em;
+    color: rgb(var(--gray));
+  }
+</style>

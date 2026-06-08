@@ -1,0 +1,139 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import { getCollection } from 'astro:content';
+
+const projects = (await getCollection('projects')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const activeProjects = projects.filter(p => p.data.status === 'active');
+const archivedProjects = projects.filter(p => p.data.status !== 'active');
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <BaseHead title="项目 | 丁曹凯" description="我的开源项目和自动化工具" />
+  </head>
+  <body>
+    <Header />
+    <main>
+      <h1>🛠️ 项目</h1>
+      <p>我用代码解决问题的记录。从量化交易到AI工具，从自媒体自动化到系统运维。</p>
+
+      <section>
+        <h2>活跃项目</h2>
+        <div class="project-grid">
+          {activeProjects.map((project) => (
+            <article class="project-card">
+              <div class="project-header">
+                <h3><a href={`/projects/${project.id}`}>{project.data.title}</a></h3>
+                <span class="status-badge active">活跃</span>
+              </div>
+              <p>{project.data.description}</p>
+              <div class="project-tags">
+                {project.data.tags && project.data.tags.map((tag) => (
+                  <span class="tag">{tag}</span>
+                ))}
+              </div>
+              <div class="project-links">
+                {project.data.github && (
+                  <a href={project.data.github} target="_blank" class="project-link">GitHub →</a>
+                )}
+                {project.data.demo && (
+                  <a href={project.data.demo} target="_blank" class="project-link">在线演示 →</a>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {archivedProjects.length > 0 && (
+      <section>
+        <h2>归档 / 实验</h2>
+        <div class="project-grid">
+          {archivedProjects.map((project) => (
+            <article class="project-card archived">
+              <div class="project-header">
+                <h3><a href={`/projects/${project.id}`}>{project.data.title}</a></h3>
+                <span class="status-badge">归档</span>
+              </div>
+              <p>{project.data.description}</p>
+              <div class="project-tags">
+                {project.data.tags && project.data.tags.map((tag) => (
+                  <span class="tag">{tag}</span>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+      )}
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  h1 { margin-bottom: 0.3em; }
+  section { margin-top: 2em; }
+  section h2 { font-size: 1.4em; margin-bottom: 1em; }
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5em;
+  }
+  .project-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5em;
+    box-shadow: 0 1px 4px rgba(var(--gray), 10%);
+    border: 1px solid rgb(var(--gray-light));
+    transition: all 0.2s;
+  }
+  .project-card:hover {
+    box-shadow: 0 4px 12px rgba(var(--gray), 15%);
+    transform: translateY(-2px);
+  }
+  .project-card.archived { opacity: 0.75; }
+  .project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.5em;
+  }
+  .project-header h3 { font-size: 1.1em; margin: 0; }
+  .project-header h3 a { color: rgb(var(--black)); text-decoration: none; }
+  .project-header h3 a:hover { color: var(--accent); }
+  .project-card p { font-size: 0.85em; color: rgb(var(--gray)); margin-bottom: 0.8em; }
+  .project-tags { display: flex; gap: 0.4em; flex-wrap: wrap; margin-bottom: 0.8em; }
+  .tag {
+    display: inline-block;
+    background: rgba(var(--gray-light), 0.6);
+    color: rgb(var(--gray-dark));
+    padding: 0.15em 0.5em;
+    border-radius: 4px;
+    font-size: 0.75em;
+  }
+  .status-badge {
+    font-size: 0.7em;
+    padding: 0.2em 0.5em;
+    border-radius: 4px;
+    background: rgb(var(--gray-light));
+    color: rgb(var(--gray));
+  }
+  .status-badge.active {
+    background: #d1fae5;
+    color: #065f46;
+  }
+  .project-links { display: flex; gap: 1em; }
+  .project-link {
+    font-size: 0.85em;
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .project-link:hover { text-decoration: underline; }
+</style>

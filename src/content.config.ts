@@ -1,0 +1,50 @@
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+const blog = defineCollection({
+  loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}' }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      description: z.string(),
+      pubDate: z.coerce.date(),
+      updatedDate: z.coerce.date().optional(),
+      heroImage: z.optional(image()),
+      tags: z.array(z.string()).optional(),
+      category: z.string().optional(),
+    }),
+});
+
+const projects = defineCollection({
+  loader: glob({ base: './src/content/projects', pattern: '**/*.{md,mdx}' }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      description: z.string(),
+      pubDate: z.coerce.date(),
+      updatedDate: z.coerce.date().optional(),
+      heroImage: z.optional(image()),
+      tags: z.array(z.string()).optional(),
+      github: z.string().optional(),
+      demo: z.string().optional(),
+      status: z.enum(['active', 'archived', 'experimental']).default('active'),
+    }),
+});
+
+const strategies = defineCollection({
+  loader: glob({ base: './src/content/strategies', pattern: '**/*.{md,mdx}' }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      description: z.string(),
+      pubDate: z.coerce.date(),
+      updatedDate: z.coerce.date().optional(),
+      heroImage: z.optional(image()),
+      tags: z.array(z.string()).optional(),
+      assetClass: z.string().optional(),
+      frequency: z.string().optional(),
+    }),
+});
+
+export const collections = { blog, projects, strategies };

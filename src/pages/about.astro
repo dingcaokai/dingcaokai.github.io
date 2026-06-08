@@ -1,0 +1,238 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_TITLE } from '../consts';
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <BaseHead title="关于我 | 丁曹凯" description="用AI和代码武装的交易系统爱好者" />
+  </head>
+  <body>
+    <Header />
+    <main>
+      <article class="about">
+        <h1>关于我</h1>
+
+        <section class="intro">
+          <div class="avatar">🧑‍💻</div>
+          <p class="lead">
+            我是<strong>丁曹凯</strong>，一个在金融投资 + 技术 + 内容创作三界交叉的人。
+          </p>
+        </section>
+
+        <section>
+          <h2>🛠️ 我在做什么</h2>
+          <div class="about-grid">
+            <div class="about-item">
+              <h3>本职工作</h3>
+              <p>Linux系统工程师，深耕麒麟操作系统、RPM打包、系统安全（防篡改）等领域。日常与Gerrit代码评审、内核调试打交道。</p>
+              <div class="skills">
+                <span class="tag">Kylin OS</span>
+                <span class="tag">RPM</span>
+                <span class="tag">Linux内核</span>
+                <span class="tag">Gerrit</span>
+              </div>
+            </div>
+            <div class="about-item">
+              <h3>量化交易</h3>
+              <p>痴迷于交易系统的研究与实践。读过25+本交易书籍，从海龟交易到双动量轮动，从布林线到AI驱动分析，不断构建和优化自己的交易体系。</p>
+              <div class="skills">
+                <span class="tag">Python</span>
+                <span class="tag">AKShare</span>
+                <span class="tag">LLM分析</span>
+                <span class="tag">ETF轮动</span>
+              </div>
+            </div>
+            <div class="about-item">
+              <h3>AI工具探索</h3>
+              <p>Claude Code重度用户，自定义了10+个Skills和MCP工具，将AI融入工作流：自动抓取公众号文章、生成日报、监控GitHub Trending、分析小红书热帖。</p>
+              <div class="skills">
+                <span class="tag">Claude</span>
+                <span class="tag">MCP</span>
+                <span class="tag">Playwright</span>
+                <span class="tag">自动化</span>
+              </div>
+            </div>
+            <div class="about-item">
+              <h3>自媒体运营</h3>
+              <p>运营财经投资和技术两个公众号，实现内容采集到发布的全链路自动化。同时关注小红书AI赛道和GitHub开源动态。</p>
+              <div class="skills">
+                <span class="tag">公众号</span>
+                <span class="tag">小红书</span>
+                <span class="tag">内容自动化</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2>📚 阅读轨迹</h2>
+          <p>我的书架横跨交易、经济、心理学和科技等领域。部分书单：</p>
+          <div class="book-shelf">
+            <div class="book-category">
+              <h4>交易经典</h4>
+              <ul>
+                <li>海龟交易法则</li>
+                <li>华尔街幽灵</li>
+                <li>以交易为生</li>
+                <li>交易的真相</li>
+                <li>交易系统与方法</li>
+                <li>期货大作手风云录</li>
+              </ul>
+            </div>
+            <div class="book-category">
+              <h4>经济周期</h4>
+              <ul>
+                <li>周期</li>
+                <li>置身事内</li>
+                <li>时势</li>
+                <li>全球视野下的投资机会</li>
+              </ul>
+            </div>
+            <div class="book-category">
+              <h4>思维方法</h4>
+              <ul>
+                <li>控制论与科学方法论</li>
+                <li>KK三部曲</li>
+                <li>亲密关系</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2>🔗 找到我</h2>
+          <div class="contact-links">
+            <a href="https://github.com/dingcaokai" target="_blank" class="contact-card">
+              <span class="contact-icon">🐙</span>
+              <span>GitHub</span>
+              <small>@dingcaokai</small>
+            </a>
+            <a href="/blog" class="contact-card">
+              <span class="contact-icon">📝</span>
+              <span>博客</span>
+              <small>技术文章与思考</small>
+            </a>
+            <a href="/rss.xml" class="contact-card">
+              <span class="contact-icon">📡</span>
+              <span>RSS</span>
+              <small>订阅更新</small>
+            </a>
+          </div>
+        </section>
+      </article>
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  .about h1 { margin-bottom: 0.5em; }
+  .intro {
+    text-align: center;
+    padding: 2em 0;
+    margin-bottom: 2em;
+  }
+  .avatar {
+    font-size: 4em;
+    margin-bottom: 0.5em;
+  }
+  .lead {
+    font-size: 1.15em;
+    color: rgb(var(--gray-dark));
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5em;
+  }
+  .about-item {
+    background: white;
+    padding: 1.5em;
+    border-radius: 12px;
+    border: 1px solid rgb(var(--gray-light));
+  }
+  .about-item h3 {
+    font-size: 1.1em;
+    margin-bottom: 0.3em;
+  }
+  .about-item p {
+    font-size: 0.85em;
+    color: rgb(var(--gray));
+    margin-bottom: 0.8em;
+  }
+  .skills {
+    display: flex;
+    gap: 0.4em;
+    flex-wrap: wrap;
+  }
+  .tag {
+    display: inline-block;
+    background: rgba(var(--gray-light), 0.6);
+    color: rgb(var(--gray-dark));
+    padding: 0.15em 0.5em;
+    border-radius: 4px;
+    font-size: 0.75em;
+  }
+
+  .book-shelf {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.5em;
+    margin-top: 1em;
+  }
+  .book-category h4 {
+    font-size: 0.95em;
+    color: var(--accent);
+    margin-bottom: 0.5em;
+    border-bottom: 2px solid rgb(var(--gray-light));
+    padding-bottom: 0.3em;
+  }
+  .book-category ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .book-category li {
+    font-size: 0.85em;
+    padding: 0.3em 0;
+    color: rgb(var(--gray-dark));
+    border-bottom: 1px dotted rgb(var(--gray-light));
+  }
+  .book-category li::before {
+    content: '📖 ';
+    font-size: 0.8em;
+  }
+
+  .contact-links {
+    display: flex;
+    gap: 1em;
+    flex-wrap: wrap;
+  }
+  .contact-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3em;
+    padding: 1.5em 2em;
+    background: white;
+    border-radius: 12px;
+    border: 1px solid rgb(var(--gray-light));
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s;
+    min-width: 140px;
+  }
+  .contact-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(99,102,241,0.15);
+  }
+  .contact-icon { font-size: 1.8em; }
+  .contact-card span { font-weight: 600; }
+  .contact-card small { color: rgb(var(--gray)); font-size: 0.8em; }
+</style>

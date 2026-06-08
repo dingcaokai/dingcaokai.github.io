@@ -1,0 +1,114 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import { getCollection } from 'astro:content';
+
+const strategies = (await getCollection('strategies')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <BaseHead title="量化策略 | 丁曹凯" description="我研究与实践的量化交易策略" />
+  </head>
+  <body>
+    <Header />
+    <main>
+      <h1>📈 量化策略</h1>
+      <p>交易策略的研究、回测与实践记录。从经典的海龟交易法则到AI驱动的分析系统。</p>
+
+      <div class="strategy-grid">
+        {strategies.map((strategy) => (
+          <article class="strategy-card">
+            <a href={`/strategies/${strategy.id}`}>
+              <div class="strategy-icon">
+                {strategy.data.assetClass === 'ETF' ? '📊' :
+                 strategy.data.assetClass === '期货' ? '🌾' :
+                 strategy.data.assetClass === '股票' ? '📈' : '💹'}
+              </div>
+              <h3>{strategy.data.title}</h3>
+              <p>{strategy.data.description}</p>
+              <div class="strategy-tags">
+                {strategy.data.assetClass && <span class="tag accent">{strategy.data.assetClass}</span>}
+                {strategy.data.frequency && <span class="tag">{strategy.data.frequency}</span>}
+                {strategy.data.tags && strategy.data.tags.map((tag) => (
+                  <span class="tag">{tag}</span>
+                ))}
+              </div>
+            </a>
+          </article>
+        ))}
+      </div>
+
+      {strategies.length === 0 && (
+        <div class="empty-state">
+          <p>📝 策略文章正在整理中，敬请期待...</p>
+        </div>
+      )}
+
+      <section class="disclaimer">
+        <h3>⚠️ 免责声明</h3>
+        <p>本站所有策略仅用于学习和研究目的，不构成任何投资建议。投资有风险，入市需谨慎。历史回测结果不代表未来收益。</p>
+      </section>
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  h1 { margin-bottom: 0.3em; }
+  .strategy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5em;
+    margin-top: 2em;
+  }
+  .strategy-card a {
+    display: block;
+    background: white;
+    border-radius: 12px;
+    padding: 1.5em;
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid rgb(var(--gray-light));
+    transition: all 0.2s;
+  }
+  .strategy-card a:hover {
+    border-color: var(--accent);
+    box-shadow: 0 4px 12px rgba(99,102,241,0.15);
+    transform: translateY(-2px);
+  }
+  .strategy-icon { font-size: 2em; margin-bottom: 0.3em; }
+  .strategy-card h3 { font-size: 1.1em; margin-bottom: 0.3em; }
+  .strategy-card p { font-size: 0.85em; color: rgb(var(--gray)); margin-bottom: 0.8em; }
+  .strategy-tags { display: flex; gap: 0.4em; flex-wrap: wrap; }
+  .tag {
+    display: inline-block;
+    background: rgba(var(--gray-light), 0.6);
+    color: rgb(var(--gray-dark));
+    padding: 0.15em 0.5em;
+    border-radius: 4px;
+    font-size: 0.75em;
+  }
+  .tag.accent {
+    background: rgba(99,102,241,0.1);
+    color: var(--accent);
+  }
+  .empty-state {
+    text-align: center;
+    padding: 3em;
+    color: rgb(var(--gray));
+  }
+  .disclaimer {
+    margin-top: 3em;
+    padding: 1.5em;
+    background: rgba(245,158,11,0.08);
+    border-radius: 8px;
+    border-left: 4px solid #f59e0b;
+  }
+  .disclaimer h3 { font-size: 1em; margin-bottom: 0.3em; color: #92400e; }
+  .disclaimer p { font-size: 0.85em; color: rgb(var(--gray)); margin: 0; }
+</style>
